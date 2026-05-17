@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eyad Haitham — AI Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0d12;--ink2:#1a1a24;--ink3:#252535;
+  --surface:#f7f6f2;--surface2:#eeecea;--white:#ffffff;
+  --accent:#1a1a8c;--accent-light:#e8e8f8;
+  --muted:#6b6b80;--muted2:#9494a8;--border:#e0dfd8;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;background:rgba(247,246,242,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-0.01em}
+.nav-brand span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.78rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-hire{background:var(--ink)!important;color:var(--white)!important;padding:0.45rem 1.2rem;border-radius:4px;transition:background 0.2s!important}
+.nav-hire:hover{background:var(--accent)!important;color:var(--white)!important}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 400px;align-items:center;gap:5rem;padding:100px 5vw 60px;position:relative}
+.hero-rule{position:absolute;right:calc(400px + 5vw + 2.5rem);top:0;bottom:0;width:1px;background:var(--border)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.75rem}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--accent)}
+.hero-name{font-family:var(--serif);font-size:clamp(3.8rem,6vw,6rem);font-weight:700;line-height:0.95;letter-spacing:-0.03em;color:var(--ink);margin-bottom:1rem}
+.hero-role{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.6rem);font-weight:400;font-style:italic;color:var(--muted);margin-bottom:2rem;line-height:1.3}
+.hero-desc{font-size:0.95rem;color:var(--muted);font-weight:300;max-width:460px;line-height:1.85;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--ink);color:var(--white);padding:0.8rem 1.8rem;border-radius:4px;font-size:0.83rem;font-weight:500;letter-spacing:0.03em;text-decoration:none;transition:background 0.2s,transform 0.15s}
+.btn-primary:hover{background:var(--accent);transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--ink);padding:0.8rem 1.8rem;border-radius:4px;border:1px solid #c8c8c0;font-size:0.83rem;font-weight:500;letter-spacing:0.03em;text-decoration:none;transition:border-color 0.2s,transform 0.15s}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+/* CARD */
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:2rem}
+.badge-open{display:inline-flex;align-items:center;gap:0.5rem;background:#eaf7f0;border:1px solid #b2e4cc;color:#1a7a4a;font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.32rem 0.85rem;border-radius:100px;margin-bottom:1.5rem}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.card-name{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:0.15rem}
+.card-role{font-size:0.78rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:1.5rem}
+.stat{background:var(--surface);padding:0.85rem 1rem}
+.stat-n{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:-0.03em;line-height:1}
+.stat-l{font-size:0.67rem;color:var(--muted);font-weight:500;margin-top:0.2rem;letter-spacing:0.04em;text-transform:uppercase}
+.card-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.ctag{font-size:0.7rem;font-weight:500;background:var(--surface2);color:var(--muted);padding:0.28rem 0.6rem;border-radius:3px;letter-spacing:0.02em}
+
+/* DIVIDER */
+.divider{width:100%;height:1px;background:var(--border)}
+
+/* SECTIONS */
+section{padding:5.5rem 5vw;position:relative}
+.sec-eye{display:flex;align-items:center;gap:0.6rem;font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
+.sec-eye::before{content:'';width:28px;height:1px;background:var(--accent)}
+h2{font-family:var(--serif);font-size:clamp(2rem,3vw,2.6rem);font-weight:700;letter-spacing:-0.025em;color:var(--ink);line-height:1.1;margin-bottom:0.75rem}
+.sec-desc{font-size:0.95rem;color:var(--muted);font-weight:300;max-width:480px;line-height:1.8;margin-bottom:3rem}
+
+/* ABOUT */
+#about{background:var(--ink);color:var(--white)}
+#about .sec-eye{color:#9090ff}
+#about .sec-eye::before{background:#9090ff}
+#about h2{color:var(--white)}
+#about .sec-desc{color:#8888a0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.about-body{color:#b8b8cc;font-weight:300;line-height:1.9;font-size:0.95rem}
+.about-body p{margin-bottom:1.1rem}
+.about-body strong{color:var(--white);font-weight:500}
+.hls{display:flex;flex-direction:column;gap:0.875rem}
+.hl{display:flex;align-items:flex-start;gap:0.875rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:1.1rem 1.25rem;transition:background 0.2s}
+.hl:hover{background:rgba(255,255,255,0.07)}
+.hl-ico{width:34px;height:34px;flex-shrink:0;background:rgba(255,255,255,0.07);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.95rem}
+.hl-t{font-size:0.85rem;font-weight:600;color:var(--white);margin-bottom:0.15rem}
+.hl-d{font-size:0.78rem;color:#8888a0;font-weight:300;line-height:1.6}
+
+/* SKILLS */
+#skills{background:var(--surface)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem}
+.sk-block{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.6rem;transition:border-color 0.2s,box-shadow 0.2s}
+.sk-block:hover{border-color:#c0bfb8;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.sk-title{font-size:0.67rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.875rem}
+.pills{display:flex;flex-wrap:wrap;gap:0.35rem}
+.pill{font-size:0.75rem;color:var(--ink2);background:var(--surface2);border:1px solid var(--border);padding:0.28rem 0.65rem;border-radius:3px;font-weight:400;transition:background 0.15s,color 0.15s}
+.pill:hover{background:var(--accent-light);color:var(--accent)}
+
+/* EXPERIENCE */
+#experience{background:var(--surface2)}
+.timeline{max-width:740px}
+.tl-item{display:grid;grid-template-columns:150px 1fr;gap:2rem;padding-bottom:2.75rem;position:relative}
+.tl-item::after{content:'';position:absolute;left:149px;top:10px;bottom:0;width:1px;background:var(--border)}
+.tl-item:last-child::after{display:none}
+.tl-date{font-size:0.7rem;font-weight:500;color:var(--muted2);letter-spacing:0.05em;text-align:right;padding-top:3px;line-height:1.5}
+.tl-body{position:relative;padding-left:1.75rem}
+.tl-body::before{content:'';position:absolute;left:-4.5px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--white);border:2px solid var(--accent);z-index:1}
+.tl-role{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:0.15rem;line-height:1.25}
+.tl-co{font-size:0.78rem;color:var(--accent);font-weight:500;margin-bottom:0.6rem}
+.tl-desc{font-size:0.83rem;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:0.6rem}
+.tl-chips{display:flex;flex-wrap:wrap;gap:0.3rem}
+.tl-ch{font-size:0.65rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;background:rgba(26,26,140,0.07);color:var(--accent);padding:0.2rem 0.55rem;border-radius:3px}
+
+/* PROJECTS */
+#projects{background:var(--white)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.proj-card{border:1px solid var(--border);border-radius:8px;padding:1.75rem;position:relative;overflow:hidden;background:var(--white);transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s}
+.proj-card:hover{border-color:#b8b8b0;transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.07)}
+.proj-num{font-family:var(--serif);font-size:3.2rem;font-weight:700;color:var(--surface2);position:absolute;top:1rem;right:1.25rem;line-height:1;letter-spacing:-0.04em;user-select:none}
+.proj-cat{font-size:0.67rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:0.6rem}
+.proj-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:0.6rem;line-height:1.25;max-width:220px}
+.proj-desc{font-size:0.82rem;color:var(--muted);font-weight:300;line-height:1.75;margin-bottom:1.1rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:0.3rem}
+.ptag{font-size:0.68rem;font-weight:500;background:var(--surface);border:1px solid var(--border);color:var(--ink2);padding:0.2rem 0.55rem;border-radius:3px}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--surface)}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.ach{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.5rem;display:flex;gap:0.875rem;align-items:flex-start;transition:border-color 0.2s}
+.ach:hover{border-color:#c0bfb8}
+.ach-ico{width:40px;height:40px;border-radius:6px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ach-t{font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:0.2rem}
+.ach-d{font-size:0.78rem;color:var(--muted);font-weight:300;line-height:1.6}
+
+/* CONTACT */
+#contact{background:var(--ink);text-align:center}
+#contact .sec-eye{color:#9090ff;justify-content:center}
+#contact .sec-eye::before{background:#9090ff}
+#contact h2{color:var(--white)}
+.contact-quote{font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.5rem);font-weight:400;font-style:italic;color:#7070a0;margin-bottom:3rem;line-height:1.6}
+.cc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:0.875rem;margin-top:0.5rem}
+.cc{display:flex;align-items:center;gap:0.75rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:1rem 1.5rem;text-decoration:none;min-width:210px;transition:background 0.2s,border-color 0.2s,transform 0.2s}
+.cc:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.18);transform:translateY(-2px)}
+.cc-ico{width:36px;height:36px;border-radius:6px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cc-lbl{font-size:0.65rem;color:#8080a0;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.12rem}
+.cc-val{font-size:0.82rem;color:var(--white);font-weight:500}
+
+/* FOOTER */
+footer{background:var(--ink2);border-top:1px solid rgba(255,255,255,0.06);padding:1.75rem 5vw;display:flex;align-items:center;justify-content:space-between}
+.f-brand{font-family:var(--serif);font-size:0.95rem;font-weight:700;color:var(--white)}
+footer p{font-size:0.75rem;color:#505068}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.25rem}
+  .nav-links{display:none}
+  #hero{grid-template-columns:1fr;padding:88px 5vw 3rem}
+  .hero-rule{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:0.25rem}
+  .tl-item::after{display:none}
+  .tl-date{text-align:left}
+  .tl-body{padding-left:0}
+  .tl-body::before{display:none}
+  footer{flex-direction:column;gap:0.4rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-brand">Eyad Haitham<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-rule"></div>
+  <div>
+    <div class="hero-eyebrow">Software Engineer &amp; AI Developer</div>
+    <h1 class="hero-name">Eyad<br>Haitham</h1>
+    <p class="hero-role">AI Engineer &amp; Tech Entrepreneur</p>
+    <p class="hero-desc">Building intelligent systems at the intersection of AI, full-stack engineering, and robotics. Founder of Code Craft Academy. Harbin Institute of Technology alumnus. Open to work — Cairo, Egypt &amp; Remote.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects &rarr;</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div>
+    <div class="hero-card">
+      <div class="badge-open"><span class="badge-dot"></span>Open to Work</div>
+      <div class="card-name">Eyad Haitham</div>
+      <div class="card-role">AI Engineer &nbsp;·&nbsp; Full-Stack Developer &nbsp;·&nbsp; Robotics Instructor &nbsp;·&nbsp; Founder</div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Years Teaching</div></div>
+        <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Students Mentored</div></div>
+        <div class="stat"><div class="stat-n">5+</div><div class="stat-l">AI &amp; Dev Projects</div></div>
+        <div class="stat"><div class="stat-n">2</div><div class="stat-l">Industry Internships</div></div>
+      </div>
+      <div class="card-tags">
+        <span class="ctag">Python</span><span class="ctag">TensorFlow</span><span class="ctag">React</span><span class="ctag">C++</span><span class="ctag">GANs</span><span class="ctag">Embedded Systems</span><span class="ctag">Cairo, Egypt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="sec-eye">About Me</div>
+      <h2>Engineer. Builder.<br>Entrepreneur.</h2>
+      <div class="about-body reveal">
+        <p>I'm a Computer Science student at <strong>Egyptian Chinese University</strong> with a cross-disciplinary background spanning AI/ML, full-stack development, robotics, and embedded systems.</p>
+        <p>After completing an intensive AI program at <strong>Harbin Institute of Technology</strong> in China, I built a production-grade GAN-based age transformation model — from data preprocessing through training to deployment.</p>
+        <p>As the <strong>founder and owner of Code Craft Academy</strong>, I bring real entrepreneurial and project management experience alongside my technical skills — running operations, designing curricula, and leading a team from the ground up.</p>
+        <p>Three years mentoring 50+ students in national and international robotics competitions sharpened my ability to lead teams under pressure and translate complex ideas into results.</p>
+      </div>
+    </div>
+    <div class="hls reveal">
+      <div class="hl"><div class="hl-ico">🤖</div><div><div class="hl-t">AI &amp; Machine Learning</div><div class="hl-d">GANs, deep learning, computer vision &amp; end-to-end ML deployment — trained at Harbin Institute of Technology.</div></div></div>
+      <div class="hl"><div class="hl-ico">💻</div><div><div class="hl-t">Full-Stack Development</div><div class="hl-d">React &amp; Node.js systems built and deployed in real engineering environments at Rowad Modern Engineering.</div></div></div>
+      <div class="hl"><div class="hl-ico">🏫</div><div><div class="hl-t">Code Craft — Founder &amp; Owner</div><div class="hl-d">Founded a coding academy. Full ownership, project management, team leadership, and course delivery.</div></div></div>
+      <div class="hl"><div class="hl-ico">🦾</div><div><div class="hl-t">Robotics &amp; Embedded Systems</div><div class="hl-d">VEX IQ, RoboCup, camera-controlled robotic hand — hardware &amp; software for real-time performance.</div></div></div>
+      <div class="hl"><div class="hl-ico">🛢️</div><div><div class="hl-t">Subsea &amp; Oil/Gas IT</div><div class="hl-d">Internship at Rashpetco (Shell JV) — subsea operations IT &amp; energy sector corporate workflows.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="sec-eye reveal">Expertise</div>
+  <h2 class="reveal">Skills &amp; Technologies</h2>
+  <p class="sec-desc reveal">A broad technical toolkit spanning AI research, software engineering, hardware, and leadership.</p>
+  <div class="skills-grid reveal">
+    <div class="sk-block"><div class="sk-title">Programming</div><div class="pills"><span class="pill">Python</span><span class="pill">C</span><span class="pill">C++</span><span class="pill">JavaScript</span><span class="pill">HTML / CSS</span></div></div>
+    <div class="sk-block"><div class="sk-title">AI &amp; Machine Learning</div><div class="pills"><span class="pill">TensorFlow</span><span class="pill">Deep Learning</span><span class="pill">GANs</span><span class="pill">Computer Vision</span><span class="pill">Model Deployment</span><span class="pill">Data Preprocessing</span></div></div>
+    <div class="sk-block"><div class="sk-title">Web Development</div><div class="pills"><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">Full-Stack</span><span class="pill">REST APIs</span></div></div>
+    <div class="sk-block"><div class="sk-title">Hardware &amp; Systems</div><div class="pills"><span class="pill">Embedded Systems</span><span class="pill">Robotics</span><span class="pill">IoT</span><span class="pill">VEX IQ</span><span class="pill">Subsea IT</span></div></div>
+    <div class="sk-block"><div class="sk-title">Leadership &amp; Management</div><div class="pills"><span class="pill">Project Management</span><span class="pill">Team Leadership</span><span class="pill">Entrepreneurship</span><span class="pill">Business Ownership</span><span class="pill">Curriculum Design</span></div></div>
+    <div class="sk-block"><div class="sk-title">Data &amp; Analytics</div><div class="pills"><span class="pill">Data Analysis</span><span class="pill">Data Visualization</span><span class="pill">Operational Analytics</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="sec-eye reveal">Career</div>
+  <h2 class="reveal">Experience &amp; Education</h2>
+  <p class="sec-desc reveal">From founding a tech academy to interning at a Shell joint venture — a timeline of real-world impact.</p>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-date">2022 — Present</div>
+      <div class="tl-body">
+        <div class="tl-role">Founder &amp; Owner — Code Craft Academy</div>
+        <div class="tl-co">Code Craft · Cairo, Egypt</div>
+        <div class="tl-desc">Founded and operates Code Craft, a coding academy delivering structured programming courses. Manages all operations — curriculum design, project planning, instructor coordination, and growth strategy. Demonstrates real entrepreneurial ownership and project management in a technical education environment.</div>
+        <div class="tl-chips"><span class="tl-ch">Project Management</span><span class="tl-ch">Entrepreneurship</span><span class="tl-ch">Team Leadership</span><span class="tl-ch">Curriculum Design</span></div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">Sep 2025 · 1 mo</div>
+      <div class="tl-body">
+        <div class="tl-role">Subsea Engineer Intern</div>
+        <div class="tl-co">Rashpetco — Shell Joint Venture · Cairo, Egypt</div>
+        <div class="tl-desc">Gained hands-on exposure to Subsea and Oil/Gas IT infrastructure. Collaborated with multidisciplinary engineering teams on IT integration for subsea operations and deepened understanding of corporate workflows in the energy sector.</div>
+        <div class="tl-chips"><span class="tl-ch">Subsea Engineering</span><span class="tl-ch">Oil &amp; Gas IT</span><span class="tl-ch">Corporate Systems</span></div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">Jul – Sep 2025 · 2 mos</div>
+      <div class="tl-body">
+        <div class="tl-role">Software Engineer Intern</div>
+        <div class="tl-co">Rowad Modern Engineering · Cairo, Egypt</div>
+        <div class="tl-desc">Executed three independent projects: architected a full-stack employee survey system (React/Node.js), conducted data analysis &amp; visualization for decision-making, and built &amp; deployed an ML model for operational analytics.</div>
+        <div class="tl-chips"><span class="tl-ch">React</span><span class="tl-ch">Node.js</span><span class="tl-ch">ML Deployment</span><span class="tl-ch">Python</span><span class="tl-ch">C++</span></div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">Jun – Jul 2025 · 2 mos</div>
+      <div class="tl-body">
+        <div class="tl-role">AI Engineer Intern</div>
+        <div class="tl-co">Harbin Institute of Technology · Harbin, China</div>
+        <div class="tl-desc">Built an AI-based image-to-image age transformation model using GANs. Implemented sketch-to-realistic image generation and applied deep learning for text-to-image outputs. Full pipeline: data preprocessing → training → evaluation → deployment.</div>
+        <div class="tl-chips"><span class="tl-ch">GANs</span><span class="tl-ch">Deep Learning</span><span class="tl-ch">Computer Vision</span><span class="tl-ch">TensorFlow</span></div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">Jan 2022 – Jan 2025</div>
+      <div class="tl-body">
+        <div class="tl-role">Robotics Instructor</div>
+        <div class="tl-co">Independent · Cairo, Egypt</div>
+        <div class="tl-desc">Designed and delivered robotics curricula for 50+ students. Taught C++, Python, and embedded systems. Guided teams in VEX IQ, RoboCup Junior, and RoboGame Egypt national &amp; international competitions. Integrated AI and automation into the teaching program.</div>
+        <div class="tl-chips"><span class="tl-ch">C++</span><span class="tl-ch">Python</span><span class="tl-ch">VEX IQ</span><span class="tl-ch">RoboCup</span><span class="tl-ch">Mentoring</span></div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-date">Sep 2024 – Jun 2028</div>
+      <div class="tl-body">
+        <div class="tl-role">BSc Computer Science</div>
+        <div class="tl-co">Egyptian Chinese University · Cairo, Egypt</div>
+        <div class="tl-desc">Pursuing a Bachelor's degree in Computer Science with focus on AI, software engineering, and embedded systems.</div>
+        <div class="tl-chips"><span class="tl-ch">Computer Science</span><span class="tl-ch">AI/ML</span><span class="tl-ch">Software Engineering</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="sec-eye reveal">Portfolio</div>
+  <h2 class="reveal">Selected Projects</h2>
+  <p class="sec-desc reveal">Real-world applications combining AI research, hardware engineering, and full-stack development.</p>
+  <div class="proj-grid reveal">
+    <div class="proj-card">
+      <div class="proj-num">01</div>
+      <div class="proj-cat">AI &amp; Deep Learning</div>
+      <div class="proj-title">Age Transformation Model</div>
+      <div class="proj-desc">GAN-based image-to-image age transformation. Includes sketch-to-realistic generation and text-to-image outputs. Built at Harbin Institute of Technology with a full ML pipeline from preprocessing to deployment.</div>
+      <div class="proj-stack"><span class="ptag">Python</span><span class="ptag">TensorFlow</span><span class="ptag">GANs</span><span class="ptag">Computer Vision</span><span class="ptag">Deep Learning</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">02</div>
+      <div class="proj-cat">Robotics &amp; Hardware</div>
+      <div class="proj-title">Camera-Controlled Robotic Hand</div>
+      <div class="proj-desc">Fully functional robotic hand controlled via a camera interface. Integrates hardware and software for real-time performance with vision-based input and servo motor control.</div>
+      <div class="proj-stack"><span class="ptag">C++</span><span class="ptag">Computer Vision</span><span class="ptag">Embedded Systems</span><span class="ptag">Hardware</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">03</div>
+      <div class="proj-cat">Full-Stack Development</div>
+      <div class="proj-title">Employee Survey System</div>
+      <div class="proj-desc">End-to-end full-stack web application for IT employee data collection and management. Designed, built, and deployed independently during internship at Rowad Modern Engineering.</div>
+      <div class="proj-stack"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">REST API</span><span class="ptag">Full-Stack</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">04</div>
+      <div class="proj-cat">ML &amp; Data Analytics</div>
+      <div class="proj-title">Operational Analytics &amp; ML Dashboard</div>
+      <div class="proj-desc">Data analysis and visualization system for operational decision-making, with a deployed ML model for project-related predictions. Built and evaluated during engineering internship.</div>
+      <div class="proj-stack"><span class="ptag">Python</span><span class="ptag">Machine Learning</span><span class="ptag">Data Visualization</span><span class="ptag">Analytics</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-num">05</div>
+      <div class="proj-cat">EdTech &amp; Entrepreneurship</div>
+      <div class="proj-title">Code Craft Academy</div>
+      <div class="proj-desc">Founded and runs a coding academy offering structured programming courses. Manages operations, team, curriculum, and business growth end-to-end as owner and project manager.</div>
+      <div class="proj-stack"><span class="ptag">Project Management</span><span class="ptag">Curriculum Design</span><span class="ptag">Team Leadership</span><span class="ptag">Entrepreneurship</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="achievements">
+  <div class="sec-eye reveal">Recognition</div>
+  <h2 class="reveal">Achievements</h2>
+  <p class="sec-desc reveal">Milestones from competitions, training programs, and professional experience.</p>
+  <div class="ach-grid reveal">
+    <div class="ach"><div class="ach-ico">🏆</div><div><div class="ach-t">National &amp; International Robotics Wins</div><div class="ach-d">Mentored 50+ students who won or placed in VEX IQ, RoboCup Junior, and RoboGame Egypt at national and international levels.</div></div></div>
+    <div class="ach"><div class="ach-ico">🇨🇳</div><div><div class="ach-t">Harbin Institute of Technology Alumnus</div><div class="ach-d">Completed an intensive AI &amp; ML training program in China, building and deploying production deep learning models.</div></div></div>
+    <div class="ach"><div class="ach-ico">🛢️</div><div><div class="ach-t">Shell Joint Venture Intern</div><div class="ach-d">Selected for a competitive subsea &amp; Oil/Gas IT internship at Rashpetco, a Shell JV operating in Egypt.</div></div></div>
+    <div class="ach"><div class="ach-ico">🏫</div><div><div class="ach-t">Founded Code Craft Academy</div><div class="ach-d">Built and operates a coding academy — full ownership, project management, team leadership, and course delivery.</div></div></div>
+    <div class="ach"><div class="ach-ico">🎓</div><div><div class="ach-t">International AI Certification</div><div class="ach-d">Earned accreditation from an internationally recognized AI training institution (Feb 2025, 15 hours).</div></div></div>
+    <div class="ach"><div class="ach-ico">🔗</div><div><div class="ach-t">500+ LinkedIn Connections</div><div class="ach-d">Built a professional network of 500+ connections in AI, robotics, engineering, and software development.</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="sec-eye">Contact</div>
+  <h2>Let's work together.</h2>
+  <p class="contact-quote">"Open to roles in AI/ML, software engineering, and project leadership<br>— on-site, remote, or hybrid."</p>
+  <div class="cc-grid reveal">
+    <a href="mailto:eyad16092005@gmail.com" class="cc"><div class="cc-ico">✉️</div><div><div class="cc-lbl">Email</div><div class="cc-val">eyad16092005@gmail.com</div></div></a>
+    <a href="tel:+201025224048" class="cc"><div class="cc-ico">📞</div><div><div class="cc-lbl">Phone</div><div class="cc-val">+20 102 522 4048</div></div></a>
+    <a href="https://www.linkedin.com/in/eyad-haitham-2461b318b" target="_blank" class="cc"><div class="cc-ico">💼</div><div><div class="cc-lbl">LinkedIn</div><div class="cc-val">eyad-haitham</div></div></a>
+    <a href="#projects" class="cc"><div class="cc-ico">📍</div><div><div class="cc-lbl">Location</div><div class="cc-val">Cairo, Egypt · Open to Remote</div></div></a>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">Eyad Haitham</div>
+  <p>© 2025 · AI Software Engineer &amp; Tech Entrepreneur · Cairo, Egypt</p>
+</footer>
+
+<script>
+// Smooth scroll — all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    const yOffset = 72;
+    const y = target.getBoundingClientRect().top + window.pageYOffset - yOffset;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); obs.unobserve(en.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
